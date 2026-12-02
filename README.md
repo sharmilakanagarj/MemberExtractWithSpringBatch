@@ -1,0 +1,2 @@
+# MemberExtractWithSpringBatch
+extractme,ber poc
