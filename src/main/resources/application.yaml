@@ -1,3 +1,44 @@
 spring:
   application:
     name: MemberExtractWithSpringBatch
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/Member
+    username: postgres
+    password: 'YOUR_ACTUAL_POSTGRES_PASSWORD'
+    driver-class-name: org.postgresql.Driver
+
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  sql:
+    init:
+      mode: never
+
+  batch:
+    jdbc:
+      initialize-schema: never
+    job:
+      enabled: false
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+
+  flyway:
+    enabled: false
+
+extract:
+  cron: "0 * * * * *"
+  zone: "Asia/Kolkata"
+  chunk-size: 1000
+  output-file: /output/female_members.txt
+
+logging:
+  level:
+    org.springframework.batch: DEBUG
+    org.springframework.jdbc: DEBUG
+    com.zaxxer.hikari: INFO
