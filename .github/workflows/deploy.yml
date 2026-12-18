@@ -15,7 +15,7 @@ jobs:
           - name: mvn
             run:  mvn --version
           - name: mvn build
-            run:  mvn clean install -DskipTests=true
+            run:  mvn -B clean package -DskipTests
           - name: docker image build
             run: docker build -t Images:gta .
           - name: docker login
