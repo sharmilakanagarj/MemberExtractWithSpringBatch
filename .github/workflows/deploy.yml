@@ -1,0 +1,17 @@
+name: Backend application build and test
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-test-job:
+    runs-on: ubuntu-latest
+    steps:
+          - name: code checkout
+            uses: actions/checkout@v4
+          - name:  java
+            run:  java --version
+          - name: mvn
+            run:  mvn --version
+
