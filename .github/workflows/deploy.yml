@@ -14,8 +14,6 @@ jobs:
             run:  java --version
           - name: mvn
             run:  mvn --version
-          - name: mvn build
-            run:  mvn -B clean package -DskipTests
           - name: docker image build
             run: docker build -t Images:gta .
           - name: docker login
