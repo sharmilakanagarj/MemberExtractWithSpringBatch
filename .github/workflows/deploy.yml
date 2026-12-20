@@ -4,6 +4,13 @@ on:
   push:
     branches:
       - master
+  pull_request:
+    branches:
+      - master
+
+env:
+  # Docker Hub images must be named <your-docker-hub-username>/<repository>
+  IMAGE_NAME: ${{ vars.DOCKER_USER_NAME || 'local' }}/member-extract
 
 jobs:
   build-and-test-job:
@@ -13,14 +20,30 @@ jobs:
         uses: actions/checkout@v4
 
       - name: java
-        run: java --version
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: maven build
+        run: |
+          chmod +x mvnw
+          ./mvnw -B package -DskipTests
 
       - name: docker image build
-        run: docker build -t image:gta .
+        run: docker build -t $IMAGE_NAME:latest -t $IMAGE_NAME:${{ github.sha }} .
+
+      # Login and push only on pushes to master (pull requests can't read secrets from forks)
       - name: docker login
+        if: github.event_name == 'push'
         uses: docker/login-action@v3
         with:
           username: ${{ vars.DOCKER_USER_NAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
+
       - name: docker image push
-        run: docker push image:gta
+        if: github.event_name == 'push'
+        run: |
+          docker push $IMAGE_NAME:latest
+          docker push $IMAGE_NAME:${{ github.sha }}
